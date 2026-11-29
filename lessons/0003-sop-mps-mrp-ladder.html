@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>第三课 · S&amp;OP → MPS → MRP</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="lesson-head">
+      <p class="kicker">Lesson 0003 · 约 12 分钟 · ERP 优先路径</p>
+      <h1>ERP 制造核心：计划越往下，越细、越短</h1>
+      <p class="lede">上一课说清了 ERP = 流程框架 + 共享数据。制造企业里，这套框架最常落地成一条计划阶梯：<strong>S&amp;OP → 主计划（MPS）→ 物料需求（MRP）→ 执行</strong>。本课只练一件事：看见一个需求，能说它卡在哪一阶。</p>
+    </header>
+
+    <h2>先记住力学，不背名词表</h2>
+    <p>APICS 把制造计划与控制（MPC）看成在<strong>优先级（要什么、何时）</strong>和<strong>能力（能不能做出来）</strong>之间找平衡。从上往下走时：</p>
+    <ul>
+      <li><strong>细节变细</strong>（产品族 → 具体料号 → 零件与工序投料）</li>
+      <li><strong>时间窗变短</strong>（季/月 → 周 → 日）</li>
+      <li>每一阶旁边都有一层<strong>能力校验</strong>（长期资源 → 瓶颈粗能力 → 更细的 CRP）</li>
+    </ul>
+    <p class="cite">主依据：<a href="https://learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt-2.pdf">APICS CPIM 节选</a> Topic 2「Manufacturing Planning and Control」及 Exhibit 1-18 式层级表。</p>
+
+    <h2>三阶 + 落地（产品人版）</h2>
+    <ol class="layer-stack">
+      <li class="erp"><span class="lvl">S&amp;OP</span><span><strong>销售与运营计划</strong>：销售、供应、财务坐在一张桌上，对「可行且赚钱的共识产量」拍板。输入偏产品族/总量；输出是<strong>生产计划</strong>。配套看长期能力（加厂、加人、买设备这类）。</span></li>
+      <li class="erp"><span class="lvl">MPS</span><span><strong>主生产计划</strong>：把共识拆到<strong>具体可承诺的单元</strong>（库存型常是成品，按单装配可能是组件……）。输出：每个时段做什么、做多少。配套 <strong>RCCP</strong>：瓶颈资源够不够。</span></li>
+      <li class="erp"><span class="lvl">MRP</span><span><strong>物料需求计划</strong>：用 <a href="../reference/glossary.html#bom">BOM</a> 等把主计划「炸」成原材料/零件：缺什么、何时采购或投产。配套 <strong>CRP</strong>：更全面的能力核对。</span></li>
+      <li><span class="lvl">执行</span><span>计划通过后：外购走采购；自制进入生产活动控制（PAC）。细到派工、报工时，常常碰到你以后要学的 MES（L3）。</span></li>
+    </ol>
+    <p>速查：<a href="../reference/mpc-ladder.html">制造计划阶梯</a>。</p>
+
+    <h2>一条贯穿例子</h2>
+    <p>空调厂：S&amp;OP 定「Q2 家用柜机族 8 万台」。MPS 写明「型号 A 第 18 周 1200 台」。MRP 算出压缩机、钣金、包装要在哪几天到料/投料。周一车间按工单开线——那是执行层。</p>
+    <p class="note">闭环（closed-loop）的意思：执行与能力反馈会顶回来改计划，不是瀑布一次写死。细节以后再拆。</p>
+
+    <div class="quiz" data-answer="a" data-ok="对：跨职能共识、产品族总量，是 S&amp;OP 的典型输出。" data-bad="再想：这是高管层对产品族产能的共识，不是零件到料日。">
+      <h3>练习 1 · 「下季度柜机族承诺产 8 万」主要在哪一阶？</h3>
+      <fieldset>
+        <label><input type="radio" name="q1" value="a" /> S&amp;OP：产品族层的共识产量</label>
+        <label><input type="radio" name="q1" value="b" /> MRP：零件采购的到料日期</label>
+        <label><input type="radio" name="q1" value="c" /> PAC：工单派往的现场机台</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="b" data-ok="对：具体型号按时段排产，是主生产计划（MPS）的活。" data-bad="家族总量是 S&amp;OP；螺栓到料日是 MRP。">
+      <h3>练习 2 · 「型号 A 第 18 周做 1200 台」主要在哪一阶？</h3>
+      <fieldset>
+        <label><input type="radio" name="q2" value="a" /> S&amp;OP：只看产品族总量</label>
+        <label><input type="radio" name="q2" value="b" /> MPS：排定料号周产量</label>
+        <label><input type="radio" name="q2" value="c" /> MRP：只算纸箱采购量</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="c" data-ok="对：BOM 展开算零件何时要到，是 MRP。" data-bad="高管共识与成品主计划都不直接算到零件到料日。">
+      <h3>练习 3 · 「压缩机必须周三到仓」主要由哪一阶算出？</h3>
+      <fieldset>
+        <label><input type="radio" name="q3" value="a" /> S&amp;OP：季度销售收入目标</label>
+        <label><input type="radio" name="q3" value="b" /> MPS：成品周产量计划行</label>
+        <label><input type="radio" name="q3" value="c" /> MRP：零件到料时机推算</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <h2>本课你带走的能力</h2>
+    <p>评审「计划类」需求时，先问：这是<strong>族级共识</strong>、<strong>SKU 主计划</strong>，还是<strong>零件展开</strong>？答错阶，产品就会做成「一个大按钮算全世界」——既慢又无人敢用。</p>
+
+    <h2>建议精读（主来源）</h2>
+    <p>打开同一份 <a href="https://learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt-2.pdf">CPIM 节选</a>，从 S&amp;OP 那段读到 MRP，再扫一眼 Exhibit 1-18 的层级表（horizon / detail）。合上 PDF，试着画出三阶箭头，每阶写一个自己行业的例子。</p>
+
+    <p class="note">不清楚就问我：缩写、和你们产品模块怎么映射，都可以继续拆。</p>
+
+    <footer class="lesson-foot">
+      <a href="0002-erp-is-process-plus-shared-data.html">← 第二课</a>
+      <a href="../reference/mpc-ladder.html">计划阶梯速查</a>
+      <a href="../reference/glossary.html">术语速查</a>
+      <a href="../RESOURCES.md">资料清单</a>
+    </footer>
+  </div>
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>

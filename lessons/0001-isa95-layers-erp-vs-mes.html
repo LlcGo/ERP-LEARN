@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>第一课 · 层级：ERP 在上，MES 在中间</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="lesson-head">
+      <p class="kicker">Lesson 0001 · 约 8 分钟</p>
+      <h1>先记住一张分层图：ERP 与 MES 各站哪一层</h1>
+      <p class="lede">做产品时最容易犯的错，是把「接单、算料、记账」和「此刻这台机该干什么、干成了没有」塞进同一层想象里。本课只解决一件事：用 ISA-95 的层级，把两者钉在正确的位置。</p>
+    </header>
+
+    <h2>为什么 IT 产品人先学层，不先学功能清单</h2>
+    <p>厂商宣传页会列几十个模块名。你零基础时，那些名字会糊成一团。行业标准则先问：<strong>这件事发生在工厂的哪一层时间尺度、谁对结果负责</strong>。对齐层之后，再谈功能才有边界。</p>
+    <p class="cite">主依据：<a href="https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard">ISA 对 ISA-95 的公开说明</a>（Level 0–4）。</p>
+
+    <h2>五层（从车间地面往上）</h2>
+    <ol class="layer-stack">
+      <li class="erp"><span class="lvl">L4</span><span><strong>业务计划与物流</strong> — 订单、计划、库存账、成本与财务等企业级活动；<a href="../reference/glossary.html#erp">ERP</a> 典型落在这里。</span></li>
+      <li class="mes"><span class="lvl">L3</span><span><strong>制造运营管理</strong> — 生产执行、绩效、质量与追溯等「班次内」运营；<a href="../reference/glossary.html#mes">MES</a> / <a href="../reference/glossary.html#mom">MOM</a> 在这里。</span></li>
+      <li><span class="lvl">L2</span><span><strong>监控与监督控制</strong> — PLC/DCS/SCADA 等，秒级到分钟级控制与监视。</span></li>
+      <li><span class="lvl">L1</span><span><strong>传感与操纵</strong> — 传感器、执行器、阀门等，感知并作用于物理过程。</span></li>
+      <li><span class="lvl">L0</span><span><strong>物理生产过程</strong> — 真实的设备、物料与工艺过程本身。</span></li>
+    </ol>
+    <p>ISA 明确：标准主要处理 <strong>L3 与 L4 之间的接口</strong>——也就是「企业计划」和「工厂运营」怎么安全、便宜、少出错地交换信息。</p>
+
+    <h2>一句话分工（先背这个）</h2>
+    <ul>
+      <li><strong>ERP（偏 L4）</strong>：决定「要做什么生意结果」——接什么单、承诺什么交期、账上有多少料、成本怎么归集。</li>
+      <li><strong>MES（偏 L3）</strong>：决定「此刻工厂里怎么把活干完并留下证据」——工单下发、报工、在制、质量卡控、批次追溯。</li>
+      <li><strong>L2 及以下</strong>：机器怎么按秒动、信号怎么采——产品若越级让 ERP 直接拧阀门，通常是架构红旗。</li>
+    </ul>
+    <p class="note">MES 的功能清单（历史上的 MESA-11）下一课再拆。本课只要求你能把需求「贴」到正确层。</p>
+
+    <h2>一个小场景（用来检验直觉）</h2>
+    <p>客户下了一张 1000 件的销售订单。计划员在系统里承诺周五交付，并生成了生产订单。周一早上，线长在终端上看到今天要做的工单，开线后每过一站扫码报工；中午质检发现一批超差，系统冻结该批次不得流入下一道。</p>
+    <p>问自己：哪些动作更像 L4，哪些更像 L3？下一节立刻练。</p>
+
+    <div class="quiz" data-answer="b" data-ok="对：冻结批次、阻止流入下道，是班次内运营控制，属 L3/MES。" data-bad="再想：这是产线当下的质量卡控，不是财务记账或主计划本身。">
+      <h3>练习 1 · 「冻结超差批次」主要落在哪一层？</h3>
+      <fieldset>
+        <label><input type="radio" name="q1" value="a" /> L4：企业计划与账务汇总</label>
+        <label><input type="radio" name="q1" value="b" /> L3：制造运营与执行卡控</label>
+        <label><input type="radio" name="q1" value="c" /> L1：传感器瞬时采样闭环</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="a" data-ok="对：销售承诺与交期、企业级订单，是 L4/ERP 的典型职责。" data-bad="再想：客户订单与交期承诺是业务计划层，不是机台秒级控制。">
+      <h3>练习 2 · 「对客户承诺周五交期」主要落在哪一层？</h3>
+      <fieldset>
+        <label><input type="radio" name="q2" value="a" /> L4：业务计划与物流承诺</label>
+        <label><input type="radio" name="q2" value="b" /> L2：PLC 节拍与联锁逻辑</label>
+        <label><input type="radio" name="q2" value="c" /> L0：金属切削的物理过程</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="c" data-ok="对：ISA-95 强调 L3↔L4 接口；产品设计应经运营层聚合，而不是 ERP 直连执行器。" data-bad="回忆本课：标准关心的是企业层与制造运营层之间的接口。">
+      <h3>练习 3 · 做集成产品时，ISA-95 最强调哪一段接口？</h3>
+      <fieldset>
+        <label><input type="radio" name="q3" value="a" /> 仅 L0 与 L1 的电缆接线规范</label>
+        <label><input type="radio" name="q3" value="b" /> 仅 L1 与 L2 的 PLC 品牌互操作</label>
+        <label><input type="radio" name="q3" value="c" /> 主要是 L3 与 L4 的信息交换</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <h2>本课你带走的能力</h2>
+    <p>拿到一个功能点子时，先问：它服务的是<strong>企业计划/账</strong>，还是<strong>班次内执行与证据</strong>，还是<strong>秒级控制</strong>？答得出，你就已经比「把所有功能塞进一个大系统」的产品描述清晰一层。</p>
+
+    <h2>建议精读（主来源）</h2>
+    <p>打开 <a href="https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard">ISA-95 Standard 介绍页</a>，只读「The ISA-95 Model」里 Level 0–4 那几段。读完对照本课分层表，看自己能否不看笔记复述每一层一句话。</p>
+
+    <p class="note">有不清楚的地方，直接在对话里追问我——我是你的老师，概念、例子、产品边界都可以继续掰开。</p>
+
+    <footer class="lesson-foot">
+      <a href="0002-erp-is-process-plus-shared-data.html">下一课：ERP →</a>
+      <a href="../reference/glossary.html">术语速查</a>
+      <a href="../MISSION.md">任务说明书</a>
+      <a href="../RESOURCES.md">资料清单</a>
+    </footer>
+  </div>
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>

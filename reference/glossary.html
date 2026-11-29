@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>术语速查 · MES / ERP</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+  <style>
+    dl { margin: 0; }
+    dt {
+      font-family: var(--font-ui);
+      font-weight: 600;
+      margin-top: 1.25rem;
+      color: var(--accent);
+    }
+    dd { margin: 0.25rem 0 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="lesson-head">
+      <p class="kicker">Reference</p>
+      <h1>术语速查</h1>
+      <p class="lede">课程里反复出现的词。定义尽量贴近 ISA / NIST / ASCM 表述，方便产品讨论时对齐语言。</p>
+    </header>
+
+    <dl>
+      <dt id="erp">ERP · Enterprise Resource Planning</dt>
+      <dd>组织、定义并标准化企业计划与控制所需业务流程的框架，使企业能用内部知识寻求外部优势；系统侧提供主文件、成本与销售、财务明细、层级分析、历史与当前事务等共享数据。（ASCM / APICS Dictionary）详见 <a href="erp-core.html">ERP 核心要点</a>。</dd>
+
+      <dt id="master-data">主数据 · Master data / master file records</dt>
+      <dd>跨事务复用的权威基础数据（如物料、客户、供应商、工厂日历）。ERP 强调各模块读同一份，避免多套台账。</dd>
+
+      <dt id="gigo">GIGO · Garbage in, garbage out</dt>
+      <dd>输入数据差，再快的计划系统也只会更快地做出错决定。制造侧常强调 MPC 用到的数据治理决定 ERP 成败。（APICS CPIM 叙述）</dd>
+
+      <dt id="mpc">MPC · Manufacturing planning and control</dt>
+      <dd>用优先级计划与能力计划平衡供需的闭环信息系统；计划侧含 S&amp;OP、主计划、MRP、能力计划，认可后再进入执行。（APICS Dictionary / CPIM）</dd>
+
+      <dt id="sop">S&amp;OP · Sales and operations planning</dt>
+      <dd>高管层决策：供应、需求、财务对「可行且有利」的共识计划达成一致；输出生产计划，对象常是产品族/总量。</dd>
+
+      <dt id="mps">MPS · Master production schedule</dt>
+      <dd>主生产计划：在更短地平线上规定各时段生产哪些具体单元、各多少；常配 RCCP 做瓶颈能力粗检。</dd>
+
+      <dt id="mrp">MRP · Material requirements planning</dt>
+      <dd>物料需求计划：依 BOM 等把主计划展开为原材料/零件需求，并计算采购或投产时机；常配 CRP。</dd>
+
+      <dt id="bom">BOM · Bill of materials</dt>
+      <dd>物料清单：成品由哪些组件/原材料按什么结构组成；MRP 展开的核心输入之一。</dd>
+
+      <dt id="pac">PAC · Production activity control</dt>
+      <dd>生产活动控制：计划认可后调节车间在制流动；细排程/派工常与 MES 交界。</dd>
+
+      <dt id="mes">MES · Manufacturing Execution System</dt>
+      <dd>从订单下达到成品、管理与优化生产活动的软硬件集合；在保持当前准确数据的同时，引导、启动、响应并报告工厂活动。（NIST 对 MESA 定义的改写）</dd>
+
+      <dt id="mom">MOM · Manufacturing Operations Management</dt>
+      <dd>ISA-95 对 Level 3 制造运营管理活动的总称；MES 常被当作实现 MOM 的一类系统。</dd>
+
+      <dt id="isa-95">ISA-95 / IEC 62264</dt>
+      <dd>企业系统与控制系统集成的标准族；给出层级模型与 Level 3↔4 之间交换的对象/活动语言。</dd>
+
+      <dt id="levels">Levels 0–4（ISA-95 / Purdue 系）</dt>
+      <dd>L0 物理过程 → L1 传感与执行 → L2 监控与监督控制 → L3 制造运营（MES/MOM）→ L4 业务计划与物流（含 ERP）。</dd>
+
+      <dt id="mesa-11">MESA-11</dt>
+      <dd>1997 年前后用 11 项功能描述 MES 能力范围的模型；原文难寻时以 NIST RFI 附录引用为准。MESA 已于 2026-06-30 停止运作，教育内容由 ISA 承接。</dd>
+    </dl>
+
+    <footer class="lesson-foot">
+      <a href="../lessons/0001-isa95-layers-erp-vs-mes.html">第一课</a>
+      <a href="../lessons/0002-erp-is-process-plus-shared-data.html">第二课</a>
+      <a href="../lessons/0003-sop-mps-mrp-ladder.html">第三课</a>
+      <a href="mpc-ladder.html">计划阶梯</a>
+      <a href="erp-core.html">ERP 速查</a>
+      <a href="../RESOURCES.md">资料清单</a>
+    </footer>
+  </div>
+</body>
+</html>

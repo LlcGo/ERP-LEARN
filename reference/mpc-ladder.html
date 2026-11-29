@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>计划阶梯 · S&amp;OP → MPS → MRP</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="lesson-head">
+      <p class="kicker">Reference</p>
+      <h1>制造计划阶梯</h1>
+      <p class="lede">越往下：细节越细、时间窗越短。依据 APICS CPIM 对 MPC 的概述。</p>
+    </header>
+
+    <ol class="layer-stack">
+      <li class="erp"><span class="lvl">S&amp;OP</span><span><strong>销售与运营计划</strong>：高管层共识；产品族/总量；产出生产计划；配套粗能力（资源计划，厂房/设备/人力长期）。</span></li>
+      <li class="erp"><span class="lvl">MPS</span><span><strong>主生产计划</strong>：具体可排产单元（成品/组件/原材料视制造环境）；时段内「做什么」；配套粗能力计划 RCCP（瓶颈）。</span></li>
+      <li class="erp"><span class="lvl">MRP</span><span><strong>物料需求计划</strong>：BOM 展开算零件与采购/投料时机；配套能力需求计划 CRP（更全的资源）。</span></li>
+      <li><span class="lvl">执行</span><span>采购订单与生产活动控制（PAC）：计划落地；细排程/派工常与 MES/车间衔接。</span></li>
+    </ol>
+
+    <h2>产品设计速记</h2>
+    <ul>
+      <li>改「全厂下季度产能承诺」→ 多半是 S&amp;OP 层</li>
+      <li>改「某 SKU 第 12 周做多少」→ MPS 层</li>
+      <li>改「螺栓要哪天到、哪层半成品何时投」→ MRP 层</li>
+      <li>改「此刻这张工单派哪台机」→ 执行层（常出 ERP 细计划，进 MES）</li>
+    </ul>
+
+    <footer class="lesson-foot">
+      <a href="../lessons/0003-sop-mps-mrp-ladder.html">← 第三课</a>
+      <a href="glossary.html">术语速查</a>
+    </footer>
+  </div>
+</body>
+</html>
