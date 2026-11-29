@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>第五课 · ERP 模块地图</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="lesson-head">
+      <p class="kicker">Lesson 0005 · 约 10 分钟 · ERP 优先路径</p>
+      <h1>模块是门牌，共享数据才是整栋楼</h1>
+      <p class="lede">你已经会说 ERP = 流程框架 + 一份真相，也走过 S&amp;OP→MRP。本课只钉一件事：常见<strong>模块簇</strong>各自管什么——方便你做产品时说「这能力该挂哪扇门」，而不是背某个厂商的菜单树。</p>
+    </header>
+
+    <h2>标准怎么说「模块」</h2>
+    <p>ASCM 把 ERP 系统功能概括成：<strong>模块化套件</strong>、<strong>自动协同</strong>、<strong>共用数据源</strong>。CPIM 课文补充：目标是用<strong>单一共享数据库</strong>把财务、制造、物流、人力资源等职能缝在一起；一笔事务应让相关模块看到同一影响。</p>
+    <p class="cite">主依据：<a href="https://learnhrm.hclspdev.com/assets/ascm-common/files/cscp1/pdf/CSCP_2025_Mod2.pdf">ASCM CSCP Mod2 对 ERP 的表述</a>；模块扩展叙述见 <a href="https://learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt-2.pdf">APICS CPIM 节选</a>（HR、物流等并入共享库）。</p>
+
+    <h2>一张够用的门牌表</h2>
+    <ol class="layer-stack">
+      <li class="erp"><span class="lvl">财务</span><span>钱怎么记、应收应付、成本与报表。产品勿把「现场秒级事件」直接当成凭证引擎。</span></li>
+      <li class="erp"><span class="lvl">销售</span><span>客户要什么：报价、销售订单、承诺与开票衔接。库存与财务应读同一订单结果。</span></li>
+      <li class="erp"><span class="lvl">采购</span><span>向外买什么：请购、供应商、采购订单。常被 MRP 建议单驱动。</span></li>
+      <li class="erp"><span class="lvl">库存</span><span>料在哪、有多少：出入库、库位、批次/序列。MRP 的「现有量」真相多半在这。</span></li>
+      <li class="erp"><span class="lvl">制造</span><span>企业侧怎么计划与开单：BOM、MPS/MRP、生产订单/工单、能力。班次内派工与追溯常落到 MES（回想 <a href="0001-isa95-layers-erp-vs-mes.html">L3</a>）。</span></li>
+      <li class="erp"><span class="lvl">物流</span><span>怎么运与补货：运输、分销、配送相关（含 DRP 一类）。</span></li>
+      <li class="erp"><span class="lvl">人力</span><span>人与日历：组织、考勤、薪酬。经典例子：假期日历一改，排产跟着用同一日历。</span></li>
+    </ol>
+    <p>速查：<a href="../reference/erp-modules.html">ERP 模块地图</a>。厂商还会拆出 CRM、项目、质量等——先归到上表职能簇，再谈品牌差异。</p>
+
+    <h2>产品人用法（一招）</h2>
+    <p>拿到需求先问：它主要改的是<strong>钱、客单、采购、库存账、计划/工单、运输，还是人/日历</strong>？再问：权威数据写进哪份共享主数据？两问对齐，比争论「算不算制造模块」有用。</p>
+    <p class="note">模块边界会重叠（库存↔制造、销售↔库存）。重叠不可怕；可怕的是两套权威库存。</p>
+
+    <div class="quiz" data-answer="b" data-ok="对：ASCM 强调模块化套件建立在共用数据源上。" data-bad="模块不是互不相通的孤岛；共享数据才是 ERP 套件的粘合剂。">
+      <h3>练习 1 · 模块化 ERP 套件最关键的粘合方式是？</h3>
+      <fieldset>
+        <label><input type="radio" name="q1" value="a" /> 各部门各自导出再手工对账合并</label>
+        <label><input type="radio" name="q1" value="b" /> 各职能模块共用同一数据源</label>
+        <label><input type="radio" name="q1" value="c" /> 只用聊天群同步库存变更结果</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="a" data-ok="对：仓库出入库与账实数量，是库存模块的典型职责。" data-bad="总账科目与机台联锁都不是「料在哪、有多少」的主责。">
+      <h3>练习 2 · 「库位里现有多少压缩机」主要挂哪簇？</h3>
+      <fieldset>
+        <label><input type="radio" name="q2" value="a" /> 库存：仓库账实数量与位置</label>
+        <label><input type="radio" name="q2" value="b" /> 财务：总账科目与折旧规则</label>
+        <label><input type="radio" name="q2" value="c" /> 控制：机台急停毫秒级联锁</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="c" data-ok="对：班次内派哪台机、在制卡控，更偏 MES/L3，不是财务门牌。" data-bad="财务管钱与账面；现场派工与在制执行应回到运营层。">
+      <h3>练习 3 · 哪项最不该塞进「财务模块」当主责？</h3>
+      <fieldset>
+        <label><input type="radio" name="q3" value="a" /> 客户回款核销与应收余额</label>
+        <label><input type="radio" name="q3" value="b" /> 采购发票匹配与应付余额</label>
+        <label><input type="radio" name="q3" value="c" /> 班次内工单派往哪台设备</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <h2>本课你带走的能力</h2>
+    <p>听到厂商模块名，你能翻译成「职能簇 + 共享哪份数据」；听到产品需求，你能指出它该敲哪扇门，以及会不会撞上 MES 边界。</p>
+
+    <h2>建议精读（主来源）</h2>
+    <p>重读 <a href="https://learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt-2.pdf">CPIM 节选</a>里 ERP 从 MRP II 扩展到 HR/物流、以及「single shared database」那几段；对照本课门牌表，给自己公司（或目标客户）每个簇写一个真实例子。</p>
+
+    <p class="note">卡壳就问我：质量/设备/WMS 怎么归簇、和 MES 怎么切，都可以继续掰。</p>
+
+    <footer class="lesson-foot">
+      <a href="0004-mrp-inputs-and-gigo.html">← 第四课</a>
+      <a href="../reference/erp-modules.html">模块地图速查</a>
+      <a href="../reference/glossary.html">术语速查</a>
+      <a href="../RESOURCES.md">资料清单</a>
+    </footer>
+  </div>
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>

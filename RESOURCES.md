@@ -28,6 +28,8 @@
 
 - [APICS CPIM 2025 Module 4 — Supply (MRP inputs table)](https://learnhrm.hclspdev.com/assets/ascm-common/files/cpim1/pdf/APICS_CPIM_2025_Mod4.pdf)
   MPS / BOM / planning factors / inventory status as MRP inputs; MRP objectives and outputs. Use for: lesson on MRP data contracts and GIGO.
+- [ASCM CSCP Mod2 — ERP as modular suite + common data source](https://learnhrm.hclspdev.com/assets/ascm-common/files/cscp1/pdf/CSCP_2025_Mod2.pdf)
+  Short bullets: modularized suite, automated interactions, common data source. Use for: ERP module-map framing without vendor lock-in.
 
 ## Gaps
 
