@@ -26,6 +26,9 @@
 - [r/SCADA](https://www.reddit.com/r/SCADA)
   Shop-floor systems and MES-adjacent stack talk. Use for: SCADA↔MES integration anecdotes.
 
+- [APICS CPIM 2025 Module 4 — Supply (MRP inputs table)](https://learnhrm.hclspdev.com/assets/ascm-common/files/cpim1/pdf/APICS_CPIM_2025_Mod4.pdf)
+  MPS / BOM / planning factors / inventory status as MRP inputs; MRP objectives and outputs. Use for: lesson on MRP data contracts and GIGO.
+
 ## Gaps
 
 - Full ANSI/ISA-95 / IEC 62264 text is paywalled — lessons cite the public ISA overview + NIST, not the paid PDF.

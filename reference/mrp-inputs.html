@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MRP 三大输入 · 速查</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="lesson-head">
+      <p class="kicker">Reference</p>
+      <h1>MRP 吃什么数据</h1>
+      <p class="lede">APICS：MRP 用 BOM、库存数据与 MPS 计算物料需求。输入错，建议单就错（GIGO）。</p>
+    </header>
+
+    <ol class="layer-stack">
+      <li class="erp"><span class="lvl">MPS</span><span>要造什么、多少、何时要（主生产计划上的数量与日期）。</span></li>
+      <li class="erp"><span class="lvl">BOM</span><span>造一件父件要哪些子件、各多少（产品结构 / 物料清单）。</span></li>
+      <li class="erp"><span class="lvl">库存</span><span>现有量、已分配、在订/预计入库；外加提前期、批量、安全库存、损耗等计划因子。</span></li>
+    </ol>
+
+    <h2>输出（产品人只需记方向）</h2>
+    <ul>
+      <li>建议何时下采购 / 投产（planned orders）</li>
+      <li>已开单若日期不对，建议重排（reschedule）</li>
+    </ul>
+
+    <h2>GIGO 红旗</h2>
+    <ul>
+      <li>BOM 漏件或用量错 → 采购/投料数量错</li>
+      <li>库存账实不符 → 「以为有料」其实缺料</li>
+      <li>提前期陈旧 → 到料日全盘偏移</li>
+    </ul>
+
+    <footer class="lesson-foot">
+      <a href="../lessons/0004-mrp-inputs-and-gigo.html">← 第四课</a>
+      <a href="glossary.html">术语速查</a>
+    </footer>
+  </div>
+</body>
+</html>

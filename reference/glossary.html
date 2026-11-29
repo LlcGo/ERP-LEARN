@@ -44,7 +44,13 @@
       <dd>主生产计划：在更短地平线上规定各时段生产哪些具体单元、各多少；常配 RCCP 做瓶颈能力粗检。</dd>
 
       <dt id="mrp">MRP · Material requirements planning</dt>
-      <dd>物料需求计划：依 BOM 等把主计划展开为原材料/零件需求，并计算采购或投产时机；常配 CRP。</dd>
+      <dd>用 BOM、库存数据与 MPS 计算物料需求的技术；建议下达/重排补充订单（时间相位）。详见 <a href="mrp-inputs.html">MRP 三大输入</a>。</dd>
+
+      <dt id="planning-factors">计划因子 · Planning factors</dt>
+      <dd>物料主数据上相对稳定的计划参数：批量、提前期、安全库存、损耗/良率等；与动态库存状态一起喂给 MRP。</dd>
+
+      <dt id="lead-time">提前期 · Lead time</dt>
+      <dd>完成某活动的计划耗时（采购到货、制造周期等）。MRP 用它把「需求日」向前偏移成「下单/开工日」。</dd>
 
       <dt id="bom">BOM · Bill of materials</dt>
       <dd>物料清单：成品由哪些组件/原材料按什么结构组成；MRP 展开的核心输入之一。</dd>
@@ -72,7 +78,9 @@
       <a href="../lessons/0001-isa95-layers-erp-vs-mes.html">第一课</a>
       <a href="../lessons/0002-erp-is-process-plus-shared-data.html">第二课</a>
       <a href="../lessons/0003-sop-mps-mrp-ladder.html">第三课</a>
+      <a href="../lessons/0004-mrp-inputs-and-gigo.html">第四课</a>
       <a href="mpc-ladder.html">计划阶梯</a>
+      <a href="mrp-inputs.html">MRP 输入</a>
       <a href="erp-core.html">ERP 速查</a>
       <a href="../RESOURCES.md">资料清单</a>
     </footer>
