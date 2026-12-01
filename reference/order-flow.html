@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>订单到交付 · 数据流速查</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="lesson-head">
+      <p class="kicker">Reference</p>
+      <h1>从接单到交付（制造向）</h1>
+      <p class="lede">把销售订单、计划阶梯、采购/工单、库存与开票串成一条链。执行细报工常交 MES。</p>
+    </header>
+
+    <ol class="layer-stack">
+      <li class="erp"><span class="lvl">1</span><span><strong>销售订单</strong>：客户、料、量、交期、价格（销售模块 / 需求管理）。</span></li>
+      <li class="erp"><span class="lvl">2</span><span><strong>计划</strong>：进入/影响 MPS → MRP 展开 BOM，扣库存，算采购与自制建议。</span></li>
+      <li class="erp"><span class="lvl">3</span><span><strong>补给</strong>：采购订单收料；生产订单/工单发料、完工入库（企业账）。</span></li>
+      <li class="mes"><span class="lvl">3b</span><span><strong>车间执行</strong>（常 L3/MES）：派工、报工、在制与质量卡控——回写完工/耗料给 ERP。</span></li>
+      <li class="erp"><span class="lvl">4</span><span><strong>发运与开票</strong>：出库发货 → 发票/应收（销售+库存+财务）。</span></li>
+    </ol>
+
+    <footer class="lesson-foot">
+      <a href="../lessons/0006-order-to-fulfillment-flow.html">← 第六课</a>
+      <a href="glossary.html">术语速查</a>
+    </footer>
+  </div>
+</body>
+</html>

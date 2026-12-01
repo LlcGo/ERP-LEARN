@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>第六课 · 从接单到交付</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="lesson-head">
+      <p class="kicker">Lesson 0006 · 约 12 分钟 · ERP 优先路径</p>
+      <h1>画一条链：订单怎么变成货和发票</h1>
+      <p class="lede">前几课是零件；本课只做一件事：把<strong>销售订单 → 计划 → 采购/生产 → 发运开票</strong>串成一条可给产品评审用的数据流，并标出哪里常交给 MES。</p>
+    </header>
+
+    <h2>为什么要整条链</h2>
+    <p>Mission 里有一条成功标准：能画出典型订单从接单到完工的数据流。APICS 的 MPC 也是同一逻辑——计划（S&amp;OP/MPS/MRP）认可后才进入执行（采购、生产活动控制、发运）。共享数据库让销售、库存、财务看到的是同一串事务，而不是各导出一张表。</p>
+    <p class="cite">计划→执行：<a href="https://learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt-2.pdf">APICS CPIM 节选 · MPC</a>。模块仍挂在共用数据源上（见 <a href="0005-erp-module-map.html">第五课</a>）。</p>
+
+    <h2>五步（先背顺序）</h2>
+    <ol class="layer-stack">
+      <li class="erp"><span class="lvl">① 接单</span><span><strong>销售订单</strong>写入：客户、物料、数量、要货日、价格。库存可被预留/承诺；这是独立需求的入口之一。</span></li>
+      <li class="erp"><span class="lvl">② 计划</span><span>订单进入需求侧，落到或影响 <a href="../reference/glossary.html#mps">MPS</a>；<a href="../reference/glossary.html#mrp">MRP</a> 用 BOM+库存算出：外购建议、自制建议（回想 <a href="0004-mrp-inputs-and-gigo.html">第四课</a>）。</span></li>
+      <li class="erp"><span class="lvl">③ 补给</span><span><strong>采购订单</strong>收料入库；<strong>生产订单/工单</strong>发料、完工入库——企业库存账在这里更新。</span></li>
+      <li class="mes"><span class="lvl">③b 执行</span><span>班次内派工、报工、质量冻结、批次追溯——多在 <strong>L3/MES</strong>。ERP 要的是回写：耗了什么、完工多少、何时入库。</span></li>
+      <li class="erp"><span class="lvl">④ 履约</span><span>成品出库发运 → 开票 → 应收。销售、库存、财务读同一交货与发票结果。</span></li>
+    </ol>
+    <p>速查：<a href="../reference/order-flow.html">订单到交付</a>。</p>
+
+    <h2>一个贯穿小例子</h2>
+    <p>客户订 100 台柜机，交期第 18 周。销售订单进系统 → 主计划排上型号 A → MRP 发现压缩机缺口并建议采购、同时生成装配工单 → 压缩机到货入库、车间按工单做完入库 → 仓库按订单发货并开票。缺料、欠交、发票对不上，多半是这条链上某环主数据或回写断了（GIGO 又回来了）。</p>
+    <p class="note">库存型（MTS）可能先按预测做 MPS，订单来了主要扣成品库存；按单（MTO）则订单更直接驱动计划。顺序骨架相同，触发点不同。</p>
+
+    <div class="quiz" data-answer="b" data-ok="对：接单之后先进入计划（MPS/MRP），再谈采购与工单。" data-bad="开票在链尾；车间派工在补给/执行段，不是接单后的第一跳。">
+      <h3>练习 1 · 销售订单录入后，制造向下一跳通常是？</h3>
+      <fieldset>
+        <label><input type="radio" name="q1" value="a" /> 立刻开具发票并核销应收</label>
+        <label><input type="radio" name="q1" value="b" /> 进入需求并驱动计划展开</label>
+        <label><input type="radio" name="q1" value="c" /> 直接给机台下发急停联锁</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="a" data-ok="对：班次内派工与在制卡控偏 MES；ERP 收的是回写结果。" data-bad="采购收料与销售开票是企业账事务，主责仍在 ERP 侧。">
+      <h3>练习 2 · 哪段最常主要落在 MES 而不是 ERP 屏幕？</h3>
+      <fieldset>
+        <label><input type="radio" name="q2" value="a" /> 班次内派工报工与质量冻结</label>
+        <label><input type="radio" name="q2" value="b" /> 供应商采购订单与收货入库</label>
+        <label><input type="radio" name="q2" value="c" /> 客户发票开具与应收记账</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="c" data-ok="对：发运出库之后才是开票与应收，履约收尾在链尾。" data-bad="MRP 与接单都在开票之前。">
+      <h3>练习 3 · 「开票与应收」在这条链上通常位于？</h3>
+      <fieldset>
+        <label><input type="radio" name="q3" value="a" /> 接单之前的意向报价阶段</label>
+        <label><input type="radio" name="q3" value="b" /> MRP 展开 BOM 的同一瞬间</label>
+        <label><input type="radio" name="q3" value="c" /> 发运出库之后的履约收尾</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <h2>本课你带走的能力</h2>
+    <p>评审功能时，你能指着链说：这需求改的是接单、计划、补给、车间回写，还是发运开票？断在哪一环，就查哪一环的主数据与接口。</p>
+
+    <h2>建议精读（主来源）</h2>
+    <p>打开 <a href="https://learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt-2.pdf">CPIM 节选</a>，从 MPC「计划完成后进入执行」读到采购与 PAC 那几句；自己用一张纸按本课五步默画，标出 ERP / MES。</p>
+
+    <p class="note">这一课先吃透。有疑问直接问；下一章等你说「继续」再开。</p>
+
+    <footer class="lesson-foot">
+      <a href="0005-erp-module-map.html">← 第五课</a>
+      <a href="../reference/order-flow.html">数据流速查</a>
+      <a href="../reference/glossary.html">术语速查</a>
+      <a href="../RESOURCES.md">资料清单</a>
+    </footer>
+  </div>
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>
