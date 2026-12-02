@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>第十课 · MESA-11 功能地图</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="lesson-head">
+      <p class="kicker">Lesson 0010 · 约 12 分钟 · MES 深度</p>
+      <h1>MES 不是一个按钮：用 11 项功能当能力清单</h1>
+      <p class="lede">第九课用 NIST 四动词钉住「MES 是什么」。本课只钉一件事：用历史上的 <strong>MESA-11</strong> 当<strong>功能地图</strong>——评审需求时能贴标签，而不是被厂商模块名带着跑。</p>
+    </header>
+
+    <h2>怎么用这张图（先学用法）</h2>
+    <p>MESA-11 描述工厂需要被管理的<strong>能力类型</strong>，不是「必须一次上齐 11 个模块」的采购单。工厂很少需要全部；产品设计更常见的是先抓「开单—采集—追溯—质量」再扩展。</p>
+    <p class="cite">功能条文经 <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821014">NIST MES RFI</a> 引用 MESA White Paper 6。MESA 已于 2026-06-30 停运，教育内容由 <a href="https://www.isa.org/news-press-releases/2026/june/isa-announces-assumption-of-mesa-content">ISA 承接</a>。</p>
+
+    <h2>三组记忆（11 项压缩）</h2>
+    <ol class="layer-stack">
+      <li class="mes"><span class="lvl">执行</span><span><strong>2 明细排程 · 3 派工 · 4 文档</strong>：此刻做什么、推到哪、带哪份指导书。（1 资源就绪常是前提。）</span></li>
+      <li class="mes"><span class="lvl">证据</span><span><strong>5 采集 · 7 质量 · 10 跟踪/谱系</strong>：采到数、卡得住、说得出用了哪批料——闭环回写 ERP 多靠这组。</span></li>
+      <li class="mes"><span class="lvl">保障</span><span><strong>6 劳动力 · 9 维护 · 11 绩效</strong>（外加常被单列的物料搬运）：人/设备是否撑得住，班次结果好不好。</span></li>
+    </ol>
+    <p><strong>第 8 项过程管理</strong>：MESA 单列；NIST 认为厂内过程控制偏 L2，跨工序部分已被排程/派工/质量等覆盖，建议不要当独立 MES 接口焦点。产品争论「算不算 MES」时，先看是否在管当下生产活动与证据，而不是死抠编号。</p>
+    <p>完整十一项一句话版：<a href="../reference/mesa-11.html">MESA-11 速查</a>。</p>
+
+    <h2>产品人一招</h2>
+    <p>拿到需求，先贴 MESA 标签（可多选），再问：权威结果要不要回写 ERP（第八课闭环）？若标签全是 L4 计划/总账，回想 <a href="0001-isa95-layers-erp-vs-mes.html">分层</a>——可能根本不该进 MES。</p>
+    <p class="note">同一能力可落在不同产品边界：例如「质量」可在 MES 卡控，也可只在 ERP 记不合格品库存——看时间尺度与是否阻断产线。</p>
+
+    <div class="quiz" data-answer="b" data-ok="对：谱系/在制与用料历史是 Product Tracking and Genealogy。" data-bad="总账科目与年度 S&OP 不是 MESA-11 的车间谱系能力。">
+      <h3>练习 1 · 「哪批料装进了哪台整机」主要贴哪项？</h3>
+      <fieldset>
+        <label><input type="radio" name="q1" value="a" /> 财务总账科目余额汇总</label>
+        <label><input type="radio" name="q1" value="b" /> 产品跟踪与谱系记录</label>
+        <label><input type="radio" name="q1" value="c" /> 年度销售运营计划拍板</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="a" data-ok="对：把下一张工单/批次推到工位，是派工（Dispatching）。" data-bad="提前期主数据与总账核销都不是班次内派工。">
+      <h3>练习 2 · 「终端显示下一张工单并开线」主要贴哪项？</h3>
+      <fieldset>
+        <label><input type="radio" name="q2" value="a" /> 生产单元派工下达</label>
+        <label><input type="radio" name="q2" value="b" /> 采购提前期主数据</label>
+        <label><input type="radio" name="q2" value="c" /> 客户发票应收核销</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="c" data-ok="对：MESA-11 是能力地图；工厂很少需要一次上齐全部十一项。" data-bad="不是强制买齐，也不是财务模块清单。">
+      <h3>练习 3 · 对 MESA-11 最贴切的产品用法是？</h3>
+      <fieldset>
+        <label><input type="radio" name="q3" value="a" /> 必须一次性采购全部十一项</label>
+        <label><input type="radio" name="q3" value="b" /> 用来代替所有财务总账模块</label>
+        <label><input type="radio" name="q3" value="c" /> 当能力清单按需裁剪贴标签</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <h2>本课你带走的能力</h2>
+    <p>需求评审时，你能给 MES 功能贴上 MESA 标签，并判断要不要回写 ERP；争论范围时用能力清单，而不是 Logo。</p>
+
+    <h2>建议精读（主来源）</h2>
+    <p>打开 <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821014">NIST MES RFI</a> §2.2 功能列表（及附录中 MESA 原文引用）；挑 3 项对照你目标行业各写一个例子。</p>
+
+    <p class="note">这一课先吃透。有问题直接问；要下一章再说「继续」。</p>
+
+    <footer class="lesson-foot">
+      <a href="0009-mes-nist-definition.html">← 第九课</a>
+      <a href="../reference/mesa-11.html">MESA-11 速查</a>
+      <a href="../reference/glossary.html">术语速查</a>
+      <a href="../RESOURCES.md">资料清单</a>
+    </footer>
+  </div>
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>
