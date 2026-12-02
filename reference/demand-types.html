@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>独立需求 vs 相关需求 · 速查</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="lesson-head">
+      <p class="kicker">Reference</p>
+      <h1>两种需求</h1>
+      <p class="lede">APICS：独立需求与别的料无关；相关需求从 BOM 结构算出来，一般不该再去「预测」一遍。</p>
+    </header>
+
+    <ol class="layer-stack">
+      <li class="erp"><span class="lvl">独立</span><span>成品、破坏性试验用料、备件零售等；用预测/订单服务，进 MPS 一类入口。</span></li>
+      <li class="erp"><span class="lvl">相关</span><span>装配件、零件、原材料等由父件需求导出；用 MRP 按 BOM 计算。</span></li>
+    </ol>
+
+    <h2>产品红旗</h2>
+    <ul>
+      <li>对纯相关需求零件再做一套独立预测并双轨打架</li>
+      <li>忽略「同一料既是组件又是备件」——可同时有两种需求</li>
+    </ul>
+
+    <footer class="lesson-foot">
+      <a href="../lessons/0007-independent-vs-dependent-demand.html">← 第七课</a>
+      <a href="glossary.html">术语速查</a>
+    </footer>
+  </div>
+</body>
+</html>

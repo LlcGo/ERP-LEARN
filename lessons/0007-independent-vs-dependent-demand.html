@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>第七课 · 独立需求与相关需求</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="lesson-head">
+      <p class="kicker">Lesson 0007 · 约 10 分钟 · ERP 优先路径</p>
+      <h1>哪种需求该「猜」，哪种该「算」</h1>
+      <p class="lede">订单链和 MRP 都默认一件事：上层要什么，下层跟着重算。本课只钉清 APICS 的二分法——<strong>独立需求</strong>与<strong>相关需求</strong>——避免产品做成「每颗螺丝都再预测一遍」。</p>
+    </header>
+
+    <h2>定义（先对齐词典）</h2>
+    <ul>
+      <li><strong>独立需求（independent demand）</strong>：对某物料的需求<strong>与其他物料需求无关</strong>。典型：成品、破坏性试验用料、备件需求。</li>
+      <li><strong>相关需求（dependent demand）</strong>：直接来自其他物料或最终产品的 <a href="../reference/glossary.html#bom">BOM</a> 结构，因此<strong>应计算得出</strong>，一般<strong>不必也不应再单独预测</strong>。</li>
+    </ul>
+    <p class="cite">主依据：APICS Dictionary 表述（见 <a href="https://studylib.net/doc/8099943/apics-dictionary-inventory-terms">库存术语汇编摘录</a>）；BOM 语境下的独立/相关见 <a href="https://learnhrm.hclspdev.com/assets/ascm-common/files/cpim1/pdf/APICS_CPIM_2025_Mod4.pdf">APICS CPIM Mod4</a>。</p>
+
+    <h2>和你已学内容怎么接</h2>
+    <ol class="layer-stack">
+      <li class="erp"><span class="lvl">入口</span><span>销售订单、预测 → 多半是<strong>独立需求</strong>，进入需求管理 / 影响 <a href="../reference/glossary.html#mps">MPS</a>（第六课接单）。</span></li>
+      <li class="erp"><span class="lvl">展开</span><span>MRP 吃 MPS + BOM + 库存 → 算出组件与原材料的<strong>相关需求</strong>（第四课输入）。</span></li>
+      <li class="erp"><span class="lvl">例外</span><span>同一颗零件可<strong>同时</strong>有两种需求：既是某机型的子件，又单独当备件卖——备件那一侧是独立需求，装配那一侧是相关需求。</span></li>
+    </ol>
+    <p>速查：<a href="../reference/demand-types.html">两种需求</a>。</p>
+
+    <h2>产品人一句话</h2>
+    <p>设计「需求从哪来」时先问：这数字是<strong>市场/订单给的</strong>，还是<strong>父件算出来的</strong>？算出来的就别再接一套互相打架的预测模块；给错了，GIGO 会从 BOM 顶一路灌到底。</p>
+    <p class="note">CPIM 也提醒：传统 MRP 更针对相关需求；ERP 仍要能管「又是组件又是备件」这类双身份物料。</p>
+
+    <div class="quiz" data-answer="a" data-ok="对：成品对其他料无直接依赖，属独立需求。" data-bad="压缩机若只为装整机，是 BOM 导出来的相关需求；急停联锁不是需求类型问题。">
+      <h3>练习 1 · 「客户订 100 台整机」主要是哪种需求？</h3>
+      <fieldset>
+        <label><input type="radio" name="q1" value="a" /> 独立需求：与其他物料无关</label>
+        <label><input type="radio" name="q1" value="b" /> 相关需求：由子件用量反推</label>
+        <label><input type="radio" name="q1" value="c" /> 控制需求：机台急停联锁量</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="b" data-ok="对：子件用量由父件 BOM 导出，属相关需求，应计算而非另预测。" data-bad="这不是独立市场订单，也不该靠车间口头报数代替计算。">
+      <h3>练习 2 · 「每台整机要 1 个压缩机」对压缩机而言是？</h3>
+      <fieldset>
+        <label><input type="radio" name="q2" value="a" /> 独立需求：再单独做市场预测</label>
+        <label><input type="radio" name="q2" value="b" /> 相关需求：由父件 BOM 计算</label>
+        <label><input type="radio" name="q2" value="c" /> 现场口令：班长口头报需求</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="c" data-ok="对：词典写明相关需求应计算，一般不应再单独预测。" data-bad="相关需求的正解是计算；双身份时备件侧才走独立需求。">
+      <h3>练习 3 · 对纯相关需求零件，APICS 倾向的做法是？</h3>
+      <fieldset>
+        <label><input type="radio" name="q3" value="a" /> 必须再做一套独立销量预测</label>
+        <label><input type="radio" name="q3" value="b" /> 只能靠车间每天口头申报</label>
+        <label><input type="radio" name="q3" value="c" /> 由 BOM 结构计算一般不预测</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <h2>本课你带走的能力</h2>
+    <p>看到一个「需求」字段，你能判断该走订单/预测入口，还是该走 BOM 展开；双身份物料会单独标出来，而不是糊成一种算法。</p>
+
+    <h2>建议精读（主来源）</h2>
+    <p>打开 <a href="https://learnhrm.hclspdev.com/assets/ascm-common/files/cpim1/pdf/APICS_CPIM_2025_Mod4.pdf">CPIM Mod4</a>，找到 Independent vs. Dependent and Parent-Child 那一小段；再用自己产品举一个「整机 + 备件同料号」的例子。</p>
+
+    <p class="note">先消化这一课。有问题直接问；要下一章再说「继续」。</p>
+
+    <footer class="lesson-foot">
+      <a href="0006-order-to-fulfillment-flow.html">← 第六课</a>
+      <a href="../reference/demand-types.html">需求类型速查</a>
+      <a href="../reference/glossary.html">术语速查</a>
+      <a href="../RESOURCES.md">资料清单</a>
+    </footer>
+  </div>
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>
