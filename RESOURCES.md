@@ -32,6 +32,8 @@
   Short bullets: modularized suite, automated interactions, common data source. Use for: ERP module-map framing without vendor lock-in.
 - [APICS Dictionary inventory terms (independent / dependent demand)](https://studylib.net/doc/8099943/apics-dictionary-inventory-terms)
   Dictionary wording for independent vs dependent demand. Use for: demand-type lesson definitions.
+- [Closed-loop MRP / MRP II Dictionary excerpts](https://www.supplychainbusinesssolutions.com.au/manufacturing-resources-planning)
+  Full APICS-style definitions of closed-loop MRP (planning + execution feedback) and MRP II. Use for: closed-loop lesson.
 
 ## Gaps
 

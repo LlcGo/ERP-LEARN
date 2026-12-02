@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>第八课 · 闭环：执行必须回写</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="lesson-head">
+      <p class="kicker">Lesson 0008 · 约 10 分钟 · ERP 优先路径</p>
+      <h1>计划不是瀑布：执行要能把环「合上」</h1>
+      <p class="lede">你已经会画接单→计划→补给→发运。本课只钉 APICS 的<strong>闭环（closed-loop）</strong>：执行侧必须反馈，计划才能一直有效——这是产品里「回写接口」该不该做的判据。</p>
+    </header>
+
+    <h2>词典怎么说</h2>
+    <p><strong>Closed-loop MRP</strong>：围着 MRP 建起来的系统，还包含生产计划（S&amp;OP）、主生产计划、能力需求计划等。计划阶段完成后、且计划被认作现实可达成，才进入执行。执行包括投入产出（能力）度量、细排程与派工，以及工厂与供应商的<strong>预期延迟报告</strong>、供应商计划等。<strong>闭环</strong>不仅指这些过程都在系统里，还指<strong>执行过程提供反馈，使计划始终保持有效</strong>。</p>
+    <p class="cite">主依据：APICS Dictionary 对 closed-loop MRP 的定义（见 <a href="https://www.supplychainbusinesssolutions.com.au/manufacturing-resources-planning">转述较完整的 Dictionary 引文</a>；亦见此前 <a href="https://learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt-2.pdf">CPIM 节选</a> 的 closed-loop 叙述）。</p>
+
+    <h2>产品人只需记两段</h2>
+    <ol class="layer-stack">
+      <li class="erp"><span class="lvl">往下</span><span>计划阶梯算出采购建议、工单建议（你已在第三～四课学过）。</span></li>
+      <li class="mes"><span class="lvl">往上</span><span>实际收货、发料、完工、报废、延误与新交期写回共享数据；MRP/计划员据此<strong>重排、加急、取消</strong>——环才闭合。</span></li>
+    </ol>
+    <p>经典反馈物：<strong>预期延迟报告（anticipated delay report）</strong>——制造与采购告知计划：哪些单会晚、为何、预计何时好。词典把它视为闭环 MRP 的必要成分。</p>
+    <p>速查：<a href="../reference/closed-loop.html">闭环</a>。车间细报工常在 MES，但<strong>计划有效性</strong>靠回写进 ERP 的库存与订单状态。</p>
+
+    <h2>和「开环」差在哪</h2>
+    <p>开环可以「算完建议单就结束」。闭环要求：现场/供应商一变，计划侧数字跟着可修正。没有回写通道的「智能计划」，只是单向扩音器。</p>
+    <p class="note">MRP II / 今日 ERP 是在闭环之上继续扩展（财务金额、更多模块）；闭环思想没有过时。</p>
+
+    <div class="quiz" data-answer="b" data-ok="对：闭环的关键是执行反馈，使计划保持有效。" data-bad="闭环不是只算一次，也不是机台毫秒联锁本身。">
+      <h3>练习 1 · APICS「闭环」最强调的是？</h3>
+      <fieldset>
+        <label><input type="radio" name="q1" value="a" /> 计划算完就永不修改建议</label>
+        <label><input type="radio" name="q1" value="b" /> 执行反馈使计划保持有效</label>
+        <label><input type="radio" name="q1" value="c" /> 仅机台急停毫秒级联锁</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="a" data-ok="对：预期延迟报告把「会晚、为何、何时好」送回计划侧。" data-bad="忽略延误或只改屏幕主题，合不上环。">
+      <h3>练习 2 · 哪项最像闭环里的执行反馈？</h3>
+      <fieldset>
+        <label><input type="radio" name="q2" value="a" /> 采购告知订单将延迟及新交期</label>
+        <label><input type="radio" name="q2" value="b" /> 计划跑完后关掉所有回写接口</label>
+        <label><input type="radio" name="q2" value="c" /> 只改报表主题色不改交期</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="c" data-ok="对：缺回写则计划侧仍当准时——环是断的。" data-bad="有延误回写并触发重排，才是闭环产品该有的行为。">
+      <h3>练习 3 · 工单延误却无人回写时，最贴切的判断是？</h3>
+      <fieldset>
+        <label><input type="radio" name="q3" value="a" /> 闭环已自动修好所有交期</label>
+        <label><input type="radio" name="q3" value="b" /> 只需再开一张空白销售订单</label>
+        <label><input type="radio" name="q3" value="c" /> 计划侧会误以为仍能准时</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <h2>本课你带走的能力</h2>
+    <p>评审「计划引擎」时，你会追问：延误、完工、收货、耗料从哪回写？没有回写清单，就不叫闭环产品。</p>
+
+    <h2>建议精读（主来源）</h2>
+    <p>重读 <a href="https://learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt-2.pdf">CPIM 节选</a>里 closed-loop / feedback 几句；对照第六课订单链，在「③补给 / ③b 执行」旁列出你认为必须回写的 5 个事件。</p>
+
+    <p class="note">这一课先吃透。有问题直接问；要下一章再说「继续」。</p>
+
+    <footer class="lesson-foot">
+      <a href="0007-independent-vs-dependent-demand.html">← 第七课</a>
+      <a href="../reference/closed-loop.html">闭环速查</a>
+      <a href="../reference/glossary.html">术语速查</a>
+      <a href="../RESOURCES.md">资料清单</a>
+    </footer>
+  </div>
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>
