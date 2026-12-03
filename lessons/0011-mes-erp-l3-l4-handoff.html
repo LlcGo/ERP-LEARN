@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>第十一课 · MES↔ERP 交接</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="lesson-head">
+      <p class="kicker">Lesson 0011 · 约 10 分钟 · MES 深度</p>
+      <h1>接口只记八个字：日程往下，实绩往上</h1>
+      <p class="lede">你已有 ISA-95 分层、MESA-11 能力清单和闭环。本课只钉一件事：<strong>L3（MES）与 L4（ERP）之间主要交什么信息</strong>——做集成与划边界时先画这对箭头。</p>
+    </header>
+
+    <h2>标准把焦点放在哪</h2>
+    <p>ISA 对 ISA-95 的公开说明写得很直白：标准<strong>主要处理 Level 3 与 Level 4 之间的接口</strong>——制造运营系统与企业业务系统如何交换信息，以降低集成风险、成本与错误。</p>
+    <p class="cite">主依据：<a href="https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard">ISA-95 Standard 介绍</a>（Part 2/5 亦围绕 L3↔L4 对象与事务）。信息大类归纳可参考 Brandl 等对 schedule / performance / capability 的分类（<a href="http://www.cpdee.ufmg.br/~luizt/seixas/Especializacao/Download/DownloadFiles/Brandl%20-%20Business%20to%20Manufacturing%20Collaboration.pdf">B2M 文</a>）。</p>
+
+    <h2>产品人版：两条主箭头</h2>
+    <ol class="layer-stack">
+      <li class="erp"><span class="lvl">↓ ERP→MES</span><span><strong>生产日程（production schedule）</strong>一类：要造什么、多少、时间窗，以及约定的物料/设备/人员等——企业「批准可执行」的意图下到工厂。</span></li>
+      <li class="mes"><span class="lvl">↑ MES→ERP</span><span><strong>生产绩效（production performance）</strong>一类：实际产出、耗料、质量结果、资源使用、相对计划的偏差——正是 <a href="0008-closed-loop-feedback.html">闭环</a>要的回写。</span></li>
+    </ol>
+    <p>常一起出现的第三类：<strong>能力 / 可得性（capability）</strong>——工厂告诉企业「现在/近期真实能接什么」，避免按纸面产能乱承诺。</p>
+    <p>速查：<a href="../reference/l3-l4-handoff.html">L3↔L4 交接</a>。</p>
+
+    <h2>和 MESA-11 怎么对上</h2>
+    <p>日程下来之后，MES 侧用派工、文档、采集、质量、谱系等（第十课）把活干完并留下证据；绩效上去之后，ERP 侧更新库存、工单状态、成本与交期——模块门牌仍是第五课那些，只是<strong>跨层的是日程与实绩</strong>，不是让 ERP 直连急停。</p>
+    <p class="note">具体字段名因厂商而异（工单、工艺路线、报工单……）。评审时先问：这是「往下的意图」还是「往上的实绩/能力」？再谈 API 形状。</p>
+
+    <div class="quiz" data-answer="a" data-ok="对：ISA-95 公开说明把主要接口放在 L3 与 L4 之间。" data-bad="标准焦点不是 L0 电缆，也不是只谈聊天群同步。">
+      <h3>练习 1 · ISA-95 集成最强调的接口是？</h3>
+      <fieldset>
+        <label><input type="radio" name="q1" value="a" /> Level 3 与 Level 4 之间</label>
+        <label><input type="radio" name="q1" value="b" /> 仅 Level 0 现场电缆接头</label>
+        <label><input type="radio" name="q1" value="c" /> 仅员工微信群文件同步</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="b" data-ok="对：要造什么/多少/何时，属于往下的生产日程意图。" data-bad="耗料实绩与总账科目不是「往下的日程」主内容。">
+      <h3>练习 2 · 「本班次要完成工单 A 共 200 件」主要方向是？</h3>
+      <fieldset>
+        <label><input type="radio" name="q2" value="a" /> 向上：仅报废原因统计分析</label>
+        <label><input type="radio" name="q2" value="b" /> 向下：生产日程类执行意图</label>
+        <label><input type="radio" name="q2" value="c" /> 横向：总账科目余额结转</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="c" data-ok="对：实际产量、耗料、质量属生产绩效，方向向上。" data-bad="新建销售订单与急停联锁都不是 L3→L4 绩效回写。">
+      <h3>练习 3 · 「实产 198、耗料清单、质检结果」主要方向是？</h3>
+      <fieldset>
+        <label><input type="radio" name="q3" value="a" /> 向下：再建一张销售订单</label>
+        <label><input type="radio" name="q3" value="b" /> 向下：改写机台急停联锁</label>
+        <label><input type="radio" name="q3" value="c" /> 向上：生产绩效类实绩回写</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <h2>本课你带走的能力</h2>
+    <p>画集成图时，你能标出「日程↓ / 实绩↑（+能力↑）」；评审接口需求时，先归类再谈字段，避免 ERP 与 PLC 越级直连。</p>
+
+    <h2>建议精读（主来源）</h2>
+    <p>重读 <a href="https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard">ISA-95 介绍页</a>里 Part 2 / Part 5 与 Level 3–4 几段；自己画两支箭头，每支写 3 个你们产品会用的业务名词。</p>
+
+    <p class="note">这一课先吃透。有问题直接问；要下一章再说「继续」。</p>
+
+    <footer class="lesson-foot">
+      <a href="0010-mesa-11-function-map.html">← 第十课</a>
+      <a href="../reference/l3-l4-handoff.html">交接速查</a>
+      <a href="../reference/glossary.html">术语速查</a>
+      <a href="../RESOURCES.md">资料清单</a>
+    </footer>
+  </div>
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>

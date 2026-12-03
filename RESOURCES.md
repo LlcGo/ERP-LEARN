@@ -34,6 +34,8 @@
   Dictionary wording for independent vs dependent demand. Use for: demand-type lesson definitions.
 - [Closed-loop MRP / MRP II Dictionary excerpts](https://www.supplychainbusinesssolutions.com.au/manufacturing-resources-planning)
   Full APICS-style definitions of closed-loop MRP (planning + execution feedback) and MRP II. Use for: closed-loop lesson.
+- [Dennis Brandl — Business to Manufacturing Collaboration (ISA-95 categories)](http://www.cpdee.ufmg.br/~luizt/seixas/Especializacao/Download/DownloadFiles/Brandl%20-%20Business%20to%20Manufacturing%20Collaboration.pdf)
+  Schedule / performance / capability style categories for L3↔L4 exchange. Use for: MES–ERP handoff lesson.
 
 ## Gaps
 
