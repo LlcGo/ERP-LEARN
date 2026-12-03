@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>第十二课 · 产品跟踪与谱系</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="lesson-head">
+      <p class="kicker">Lesson 0012 · 约 10 分钟 · MES 深度</p>
+      <h1>两件事：在制在哪，以及「实际用了什么」</h1>
+      <p class="lede">日程下来、实绩要上去（第十一课）。本课只钉 MESA-11 里最常被产品低估的一项：<strong>产品跟踪与谱系</strong>——没有它，向上的「绩效」往往只是一个完工数量。</p>
+    </header>
+
+    <h2>NIST / MESA 怎么说</h2>
+    <p><strong>Product Tracking and Genealogy</strong>：随时看见工作在哪、处于什么处置状态；状态还可包括谁在做、组件物料（供应商、批次、序列号）、当前生产条件，以及告警、返工或其他例外。在线跟踪同时生成历史记录，用于追溯组件与每件成品的使用关系。</p>
+    <p>NIST 明确：这就是 <strong>WIP 跟踪 + 产品/生产历史</strong>；并强调 <strong>as-built（实际建成）</strong> 数据应落在此功能——文档控制管的是 as-planned，不该能随便改写 as-built。</p>
+    <p class="cite">主依据：<a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821014">NIST MES RFI</a> §2.2 第 10 项及附录对 Document Control / as-built 的评论。</p>
+
+    <h2>产品拆成三问</h2>
+    <ol class="layer-stack">
+      <li class="mes"><span class="lvl">① 位置</span><span>这批/这件现在在哪道、什么状态？（可见在制）</span></li>
+      <li class="mes"><span class="lvl">② 构成</span><span>装进去的是哪家、哪批、哪个序列号？（正向/反向追溯）</span></li>
+      <li class="mes"><span class="lvl">③ 例外</span><span>有没有冻结、返工、超差？这些是否写进不可篡改的历史？</span></li>
+    </ol>
+    <p><a href="../reference/glossary.html#data-collection">数据采集</a>是入口；谱系是结构化结果。向上交给 ERP 的绩效里，耗料与质量证据多半从这里长出来（对照 <a href="0011-mes-erp-l3-l4-handoff.html">L3↔L4</a>）。</p>
+    <p>速查：<a href="../reference/genealogy.html">跟踪与谱系</a>。</p>
+
+    <h2>和 ERP 库存别糊在一起</h2>
+    <p>ERP 库存账回答「仓库账上有多少」；谱系回答「这一件/这一批在工艺路径上经历了什么、用了哪次发料实例」。产品若只有仓库加减没有实例关联，召回与闭环都会断。</p>
+    <p class="note">粒度（件 / 批次 / 工单）由行业与法规决定；先定追溯单元，再定扫码点——别先堆屏。</p>
+
+    <div class="quiz" data-answer="b" data-ok="对：跟踪与谱系管 WIP 位置/状态与历史构成。" data-bad="年度 S&OP 与总账余额不是在制谱系。">
+      <h3>练习 1 · 「这台在制现在卡在哪道工序」主要属于？</h3>
+      <fieldset>
+        <label><input type="radio" name="q1" value="a" /> 年度销售运营计划拍板</label>
+        <label><input type="radio" name="q1" value="b" /> 产品跟踪与在制可见性</label>
+        <label><input type="radio" name="q1" value="c" /> 财务总账科目余额汇总</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="a" data-ok="对：NIST 把 as-built 归跟踪/谱系，且不应被随意改写。" data-bad="as-built 不是拿来当预测，也不该塞进可随意改的规范文档里。">
+      <h3>练习 2 · 按 NIST，「实际装了哪批料」的 as-built 应？</h3>
+      <fieldset>
+        <label><input type="radio" name="q2" value="a" /> 记入跟踪谱系且不宜篡改</label>
+        <label><input type="radio" name="q2" value="b" /> 当作独立需求再单独预测</label>
+        <label><input type="radio" name="q2" value="c" /> 写进可随意改的作业指导</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="c" data-ok="对：批次/序列号构成关系是谱系追溯的核心。" data-bad="主题色与急停联锁都不回答「用了哪批料」。">
+      <h3>练习 3 · 召回时「哪些成品用了问题批次」靠什么？</h3>
+      <fieldset>
+        <label><input type="radio" name="q3" value="a" /> 只改报表主题颜色即可</label>
+        <label><input type="radio" name="q3" value="b" /> 只靠机台急停联锁参数</label>
+        <label><input type="radio" name="q3" value="c" /> 谱系中的物料批次关联</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <h2>本课你带走的能力</h2>
+    <p>评审「追溯/报工」需求时，你能拆成位置、构成、例外三问，并坚持 as-built 不可被计划文档覆盖——这样向上的实绩才站得住。</p>
+
+    <h2>建议精读（主来源）</h2>
+    <p>打开 <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821014">NIST MES RFI</a> 第 10 项全文，再读附录里对 Document Control / as-built 的 NIST 评论；为自己行业选定一个追溯单元（件或批）写三问答案。</p>
+
+    <p class="note">这一课先吃透。有问题直接问；要下一章再说「继续」。</p>
+
+    <footer class="lesson-foot">
+      <a href="0011-mes-erp-l3-l4-handoff.html">← 第十一课</a>
+      <a href="../reference/genealogy.html">谱系速查</a>
+      <a href="../reference/glossary.html">术语速查</a>
+      <a href="../RESOURCES.md">资料清单</a>
+    </footer>
+  </div>
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>
