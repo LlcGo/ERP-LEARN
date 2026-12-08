@@ -1,5 +1,7 @@
 # MES / ERP Resources
 
+> 面向学习者：课文与 `reference/` 已是中文消化稿。下列外文链接供教师/代理核对出处，**不作为学员必读作业**。
+
 ## Knowledge
 
 - [ISA-95 Standard overview (ISA)](https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard)

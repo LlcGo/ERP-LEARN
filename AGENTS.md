@@ -1,5 +1,15 @@
 # Agent notes — ERP teaching repo
 
+## Learner language (required)
+
+This learner prefers **Chinese**. For every new or updated lesson:
+
+- Body, quizzes, `reference/` pages, and post-lesson practice must be fully usable in Chinese.
+- Do **not** assign English PDFs/articles as homework or「建议精读」.
+- Point practice to Chinese materials in this repo (`reference/`, glossary).
+- English primary sources may stay in `RESOURCES.md` for the agent to verify facts; in lessons, at most a one-line「出处供查证、非必读」note—never the main study task.
+- Keep standard English terms (MES, ERP, ISA-95, MRP…) as labels beside Chinese explanations.
+
 ## Remotes
 
 | Name | URL |
