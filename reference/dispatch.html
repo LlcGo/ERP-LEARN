@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>派工 · 速查</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="lesson-head">
+      <p class="kicker">Reference</p>
+      <h1>生产单元派工</h1>
+      <p class="lede">MESA-11 第 3 项。按计划与明细排程，把工单/批次/作业按应做顺序推到现场，并随现场事件实时改序；可含返工与在制缓冲控制。</p>
+    </header>
+
+    <ol class="layer-stack">
+      <li class="mes"><span class="lvl">输入</span><span>来自 L4/明细排程的「要做什么」+ 资源/质量约束（冻结则不能派）。</span></li>
+      <li class="mes"><span class="lvl">当下</span><span>工位看到下一张活；事件发生（缺料、超差、设备停）则改派或插单。</span></li>
+      <li class="mes"><span class="lvl">边界</span><span>vs 明细排程：排程算顺序/负荷，派工是把活真正下到人/机；vs ERP：企业工单意图 vs 班次内推送与改序。</span></li>
+    </ol>
+
+    <footer class="lesson-foot">
+      <a href="../lessons/0015-dispatching.html">← 第十五课</a>
+      <a href="glossary.html">术语速查</a>
+    </footer>
+  </div>
+</body>
+</html>

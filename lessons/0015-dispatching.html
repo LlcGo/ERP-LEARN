@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>第十五课 · 派工</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="lesson-head">
+      <p class="kicker">Lesson 0015 · 约 10 分钟 · MES 深度</p>
+      <h1>日程到了还不够：要把活「派」出去</h1>
+      <p class="lede">日程从 ERP 下来（第十一课），质量可能把批次卡住（第十四课）。本课只钉 MESA-11 第 3 项：<strong>生产单元派工（Dispatching）</strong>——按应做顺序把工单/批次推到现场，并随事件改序。</p>
+    </header>
+
+    <h2>它做什么（中文要点）</h2>
+    <p>按生产计划与明细排程，引导以作业、订单、批次、工单等形式存在的生产单元如何流动。派工信息按<strong>需要完成的顺序</strong>展示，并随工厂事件<strong>实时变化</strong>；必要时可在现场改动既定排程或计划。还可覆盖备料搬运、返工/挽救等，并用缓冲管理控制各点在制量。</p>
+    <p class="cite">本课按 ISA / NIST / ASCM 等权威表述整理成中文。学员巩固请用仓库内 <a href="../reference/glossary.html">术语速查</a> 与本课链接的中文速查页；英文原文不作必读作业。</p>
+
+    <h2>产品人三句话</h2>
+    <ol class="layer-stack">
+      <li class="mes"><span class="lvl">① 推送</span><span>工位终端上的「下一张活」从哪来？权威来自日程/排程，不是口头群消息。</span></li>
+      <li class="mes"><span class="lvl">② 改序</span><span>缺料、冻结、设备停机时，谁有权改派？改派是否写回跟踪与延迟反馈（闭环）？</span></li>
+      <li class="mes"><span class="lvl">③ 卡住</span><span>质量处置为冻结的单元，派工必须拒绝下流——否则第十四课的「卡」是空的。</span></li>
+    </ol>
+    <p>速查：<a href="../reference/dispatch.html">派工</a>。和<strong>明细排程</strong>的差别：排程偏「算好顺序与负荷」，派工偏「此刻把活交到人/机并跟着现场变」。</p>
+
+    <h2>和上下游怎么接</h2>
+    <ul>
+      <li><strong>上接</strong>：L4 生产日程 / 工单意图 →（可选）班次明细排程 → <strong>派工</strong></li>
+      <li><strong>旁接</strong>：资源是否就绪、文档/指导是否到位、质量是否放行</li>
+      <li><strong>下接</strong>：采集报工、谱系推进、绩效回写；延误则走闭环反馈</li>
+    </ul>
+    <p class="note">NIST 把「排程 + 派工」视为 MES 操作核心之一：现场一变，派工列表要能跟着变，而不是只显示一张死表。</p>
+
+    <div class="quiz" data-answer="b" data-ok="对：派工按应做顺序把生产单元推到现场，并随事件更新。" data-bad="派工不是季度经营拍板，也不是总账结转。">
+      <h3>练习 1 · 派工最核心的产品行为是？</h3>
+      <fieldset>
+        <label><input type="radio" name="q1" value="a" /> 拍板下季度产品族总产量</label>
+        <label><input type="radio" name="q1" value="b" /> 按序推送工单并随事件改派</label>
+        <label><input type="radio" name="q1" value="c" /> 月末结转总账与封存报表</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="a" data-ok="对：冻结批次不得派往下道，否则质量卡控失效。" data-bad="无视冻结强行派工，或改总账，都不是正确派工行为。">
+      <h3>练习 2 · 质量已冻结某批次时，派工应？</h3>
+      <fieldset>
+        <label><input type="radio" name="q2" value="a" /> 拒绝派往下道直至放行</label>
+        <label><input type="radio" name="q2" value="b" /> 照常派工并忽略冻结标志</label>
+        <label><input type="radio" name="q2" value="c" /> 只改总账科目不做现场动作</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="c" data-ok="对：排程偏算顺序/负荷，派工偏把活交到现场并随事件变化。" data-bad="二者职责不同；派工也不能替代毫秒级急停联锁。">
+      <h3>练习 3 · 明细排程与派工的最贴切分工是？</h3>
+      <fieldset>
+        <label><input type="radio" name="q3" value="a" /> 二者完全相同可以随便混用</label>
+        <label><input type="radio" name="q3" value="b" /> 派工专门替代机台急停联锁</label>
+        <label><input type="radio" name="q3" value="c" /> 排程算序派工落地并随事件变</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <h2>本课你带走的能力</h2>
+    <p>评审「工位任务列表」时，你能问清：意图从哪来、改派谁授权、冻结如何拦截、延误如何回写——而不是只做一张静态看板。</p>
+
+    <h2>巩固练习（中文）</h2>
+    <p>对照 <a href="../reference/dispatch.html">派工速查</a>，用中文画一条：日程到达 → 派到工位 → 中途超差冻结 → 改派/等待 → 放行后再派。标出哪些状态必须进谱系。</p>
+
+    <p class="note">这一课先吃透。有问题直接问；要下一章再说「继续」。</p>
+
+    <footer class="lesson-foot">
+      <a href="0014-mes-quality.html">← 第十四课</a>
+      <a href="../reference/dispatch.html">派工速查</a>
+      <a href="../reference/glossary.html">术语速查</a>
+      <a href="../RESOURCES.md">资料清单</a>
+    </footer>
+  </div>
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>
