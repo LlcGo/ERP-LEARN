@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>第十六课 · 明细排程</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="lesson-head">
+      <p class="kicker">Lesson 0016 · 约 10 分钟 · MES 深度</p>
+      <h1>先「算清顺序与负荷」，再交给派工</h1>
+      <p class="lede">第十五课是派工落地。本课只钉它的上游：MESA-11 第 2 项 <strong>作业/明细排程（Operations/Detail Scheduling）</strong>——在有限能力下排出班次内详细顺序与设备负荷。</p>
+    </header>
+
+    <h2>它做什么（中文要点）</h2>
+    <p>依据优先级、属性、特征或配方等，为特定生产单元排出<strong>彼此独立的活动顺序</strong>，目标是满足你定义的绩效（交期、换型最少、产出等）。它是<strong>有限能力</strong>的：承认替代路径、重叠/并行，从而细算确切时间或设备负荷，并贴合班次模式。</p>
+    <p class="cite">本课按 ISA / NIST / ASCM 等权威表述整理成中文。学员巩固请用仓库内 <a href="../reference/glossary.html">术语速查</a> 与本课链接的中文速查页；英文原文不作必读作业。</p>
+
+    <h2>三层计划别糊在一起</h2>
+    <ol class="layer-stack">
+      <li class="erp"><span class="lvl">L4</span><span><strong>MPS / MRP</strong>：企业要造什么、物料何时备齐（第三～四课）。</span></li>
+      <li class="mes"><span class="lvl">明细排程</span><span><strong>本班次/本产线</strong>：哪台资源、哪个时段、哪道步骤——有限能力下的细表。</span></li>
+      <li class="mes"><span class="lvl">派工</span><span>把细表上的活<strong>推到工位</strong>，现场一变就改派（第十五课）。</span></li>
+    </ol>
+    <p>速查：<a href="../reference/detail-scheduling.html">明细排程</a>。</p>
+
+    <h2>产品红旗</h2>
+    <ul>
+      <li>用 MRP 跑出来的「建议开工日」直接当工位甘特图，却不看设备有限能力</li>
+      <li>只有派工看板、没有任何排程规则——全靠班长口头插单</li>
+      <li>排程结果无法被质量冻结/资源未就绪否决，仍强行派工</li>
+    </ul>
+    <p class="note">很多工厂「排程」很轻、「派工」很重，或相反。产品设计先问：要不要有限能力细算？还是只做手工排序 + 派工？</p>
+
+    <div class="quiz" data-answer="b" data-ok="对：明细排程在有限能力下排出详细顺序与负荷。" data-bad="总账结转与毫秒联锁都不是班次明细排程。">
+      <h3>练习 1 · 明细排程最核心的产出是？</h3>
+      <fieldset>
+        <label><input type="radio" name="q1" value="a" /> 月末总账科目余额结转单</label>
+        <label><input type="radio" name="q1" value="b" /> 有限能力下的细序与负荷</label>
+        <label><input type="radio" name="q1" value="c" /> 机台急停毫秒级联锁参数</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="a" data-ok="对：MPS/MRP 偏企业物料与主计划；班次机台细序是明细排程。" data-bad="不要把企业 MRP 建议日直接等同于工位甘特细表。">
+      <h3>练习 2 · 「哪台注塑机周三晚班做哪几单」主要属于？</h3>
+      <fieldset>
+        <label><input type="radio" name="q2" value="a" /> 明细排程的有限能力细表</label>
+        <label><input type="radio" name="q2" value="b" /> 仅财务折旧年限参数表</label>
+        <label><input type="radio" name="q2" value="c" /> 仅客户主数据信用额度</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz" data-answer="c" data-ok="对：排程算细表，派工负责推到工位并随事件改。" data-bad="二者不是同一按钮，派工也不替代排程计算。">
+      <h3>练习 3 · 明细排程算完细表之后，通常下一步是？</h3>
+      <fieldset>
+        <label><input type="radio" name="q3" value="a" /> 立刻开具客户发票并核销</label>
+        <label><input type="radio" name="q3" value="b" /> 删除所有质量冻结标记</label>
+        <label><input type="radio" name="q3" value="c" /> 交派工推到工位随事件更新</label>
+      </fieldset>
+      <button type="button">核对</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <h2>本课你带走的能力</h2>
+    <p>听到「智能排程」时，你能追问：约束是无限还是有限？粒度到班次/设备吗？结果如何交给派工、如何被冻结否决？</p>
+
+    <h2>巩固练习（中文）</h2>
+    <p>对照 <a href="../reference/detail-scheduling.html">明细排程速查</a> 与 <a href="../reference/dispatch.html">派工速查</a>，用中文列一张两列表：左边写「排程要决定的 3 件事」，右边写「派工要决定的 3 件事」，不要重复。</p>
+
+    <p class="note">这一课先吃透。有问题直接问；要下一章再说「继续」。</p>
+
+    <footer class="lesson-foot">
+      <a href="0015-dispatching.html">← 第十五课</a>
+      <a href="../reference/detail-scheduling.html">明细排程速查</a>
+      <a href="../reference/glossary.html">术语速查</a>
+      <a href="../RESOURCES.md">资料清单</a>
+    </footer>
+  </div>
+  <script src="../assets/quiz.js"></script>
+</body>
+</html>
